@@ -1,6 +1,8 @@
 
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <locale/keys_es_latin_american.h>
 
 / {
     combos {
@@ -44,40 +46,67 @@
 
         fn_layer {
             bindings = <
-                &kp ESC       &kp RA(Q)  &kp LS(NUBS) &kp C_STOP    &kp C_VOL_DN &kp C_VOL_UP
-                &kp C_MUTE    &kp C_PREV &kp C_PAUSE  &kp C_NEXT    &kp PSCRN    &kp DOT
+                &kp ESC       &kp ES_AT       &kp ES_DEG       &kp C_STOP
+                &kp C_VOL_DN  &kp C_VOL_UP
 
-                &kp CAPS      &kp LALT   &kp LS(N1)   &kp MINUS     &kp LS(N2)   &kp LS(N5)
-                &kp LS(N4)    &kp LS(N8) &kp UP       &kp COMMA     &kp MINUS   &kp LBKT
+                &kp C_MUTE    &kp C_PREV      &kp C_PAUSE      &kp C_NEXT
+                &kp PSCRN     &kp DOT
 
-                &kp LCTRL     &kp LGUI   &kp LS(N8)   &kp LS(N9)    &kp LS(N0)   &kp SPACE
-                &kp SPACE     &kp LS(N8) &kp DOWN     &kp RIGHT     &kp F13     &kp LSHFT
+                &kp CAPS      &kp LALT        &kp ES_EXCL      &kp ES_IQMARK
+                &kp ES_DQT    &kp ES_PERCENT
+
+                &kp ES_DOLLAR &kp ES_STAR     &kp UP           &kp ES_COMMA
+                &kp ES_MINUS  &kp ES_ACUTE
+
+                &kp LCTRL     &kp LGUI        &kp ES_LPAR      &kp ES_RPAR
+                &kp ES_EQUAL  &kp SPACE
+
+                &kp SPACE     &kp LEFT        &kp DOWN         &kp RIGHT
+                &kp F13       &kp LSHFT
             >;
         };
 
         fn_shift_layer {
             bindings = <
-                &kp ESC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
-                &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp LS(MINUS)
+                &kp ESC       &kp ES_N1       &kp ES_N2       &kp ES_N3
+                &kp ES_N4     &kp ES_N5
 
-                &kp CAPS &kp INS &kp RA(N1) &kp LS(MINUS) &kp SQT &kp LS(N3)
-                &kp LS(N6) &kp LS(N7) &kp UP &kp SEMI &kp UNDER &kp LS(LBKT)
+                &kp ES_N6     &kp ES_N7       &kp ES_N8       &kp ES_N9
+                &kp ES_N0     &kp ES_COLON
 
-                &kp LCTRL &kp LGUI &kp LT &kp GT &kp PLUS &kp SPACE
-                &kp SPACE &kp LEFT &kp DOWN &kp RIGHT &kp F13 &kp LSHFT
+                &kp CAPS      &kp INS         &kp ES_IEXCL    &kp ES_QUESTION
+                &kp ES_SQT    &kp ES_HASH
+
+                &kp ES_AMPS   &kp ES_SLASH    &kp UP          &kp ES_SEMI
+                &kp ES_UNDER  &kp ES_UMLAUT
+
+                &kp LCTRL     &kp LGUI        &kp ES_LT       &kp ES_GT
+                &kp ES_PLUS   &kp SPACE
+
+                &kp SPACE     &kp LEFT        &kp DOWN        &kp RIGHT
+                &kp F13       &kp LSHFT
             >;
         };
 
         games_layer {
             bindings = <
-                &kp ESC &kp F1 &kp F2 &kp F3 &kp C_VOL_DN &kp C_VOL_UP
-                &kp KP_NUM &kp BSPC &kp KP_N7 &kp KP_N8 &kp KP_N9
+                &kp ESC       &kp F1          &kp F2          &kp F3
+                &kp C_VOL_DN  &kp C_VOL_UP
 
-                &kp TAB &kp INS &kp LALT &kp PSCRN &kp PG_UP &kp DEL
-                &kp UP &kp LCTRL &kp ENTER &kp KP_N4 &kp KP_N5 &kp KP_N6
+                &kp C_MUTE    &kp KP_NUM      &kp DEL         &kp KP_N7
+                &kp KP_N8     &kp KP_N9
 
-                &kp SPACE &kp SPACE &kp LCTRL &kp LGUI &kp PG_DN &kp LEFT
-                &kp DOWN &kp RIGHT &kp KP_N0 &kp KP_N1 &kp KP_N2 &kp KP_N3
+                &kp TAB       &kp INS         &kp LALT        &kp PSCRN
+                &kp PG_UP     &kp DEL
+
+                &kp UP        &kp LCTRL       &kp ENTER       &kp KP_N4
+                &kp KP_N5     &kp KP_N6
+
+                &kp SPACE     &kp SPACE       &kp LCTRL       &kp LGUI
+                &kp PG_DN     &kp LEFT
+
+                &kp DOWN      &kp RIGHT       &kp KP_N0       &kp KP_N1
+                &kp KP_N2     &kp KP_N3
             >;
         };
     };
