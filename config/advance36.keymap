@@ -43,14 +43,14 @@
 
         fn_layer {
             bindings = <
-                &kp ESC   &kp AT   &kp PSCRN &kp E &kp C_VOL_DN &kp C_VOL_UP
-                &kp C_MUTE &kp U  &kp I     &kp O &kp PSCRN    &kp DOT
+                &kp ESC   &kp RA(Q) &kp PSCRN &kp C_STOP &kp C_VOL_DN &kp C_VOL_UP
+                &kp C_MUTE &kp C_PREV &kp C_PAUSE &kp C_NEXT &kp PSCRN &kp DOT
 
-                &kp CAPS  &kp A   &kp EXCL  &kp QUESTION &kp DQT &kp PERCENT
-                &kp DOLLAR &kp STAR &kp UP &kp COMMA &kp MINUS &kp ENTER
+                &kp CAPS &kp LALT &kp LS(N1) &kp MINUS &kp LS(N2) &kp LS(N5)
+                &kp LS(N4) &kp LS(N8) &kp UP &kp COMMA &kp MINUS &kp LBKT
 
-                &kp LCTRL &kp LGUI &kp LEFT_PARENTHESIS
-                &kp RIGHT_PARENTHESIS &kp EQUAL &kp SPACE
+                &kp LCTRL &kp LGUI &kp LS(N8)
+                &kp LS(N9) &kp EQUAL &kp SPACE
                 &kp SPACE &kp LEFT &kp DOWN &kp RIGHT
                 &kp F13 &kp LSHFT
             >;
@@ -59,10 +59,10 @@
         fn_shift_layer {
             bindings = <
                 &kp ESC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5
-                &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp COLON
+                &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp LS(MINUS)
 
-                &kp CAPS &kp A &kp EXCL &kp QUESTION &kp SQT &kp HASH
-                &kp AMPS &kp SLASH &kp UP &kp SEMI &kp UNDER &kp ENTER
+                &kp CAPS &kp INS &kp RA(N1) &kp LS(MINUS) &kp SQT &kp LS(N3)
+                &kp LS(N6) &kp LS(N7) &kp UP &kp SEMI &kp UNDER &kp LS(LBKT)
 
                 &kp LCTRL &kp LGUI &kp LT &kp GT &kp PLUS &kp SPACE
                 &kp SPACE &kp LEFT &kp DOWN &kp RIGHT &kp F13 &kp LSHFT
