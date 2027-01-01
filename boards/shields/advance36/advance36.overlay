@@ -1,4 +1,6 @@
+
 #include <zephyr/dt-bindings/gpio/gpio.h>
+#include <dt-bindings/zmk/hid_indicators.h>
 
 / {
     chosen {
@@ -33,6 +35,35 @@
             , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             ;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        led1: led_1 {
+            gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
+        };
+
+        led2: led_2 {
+            gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+        };
+
+        led3: led_3 {
+            gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;
+        };
+
+        led4: led_4 {
+            gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    indicators {
+        compatible = "zmk,indicator-leds";
+
+        caps_lock_indicator: caps_lock {
+            indicator = <HID_INDICATOR_CAPS_LOCK>;
+            leds = <&led2>;
+        };
     };
 };
 
