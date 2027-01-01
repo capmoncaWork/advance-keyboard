@@ -1,26 +1,51 @@
 
 
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-#include <locale/keys_es_latin_american.h>
+#include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <locale/keys_es_latin_american.h>
 
 / {
+    /* =====================================
+     * MACROS
+     * ===================================== */
+
+    macros {
+        bt_profile_0: bt_profile_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+
+            bindings
+                = <&bt BT_SEL 0>
+                , <&out OUT_BLE>
+                ;
+        };
+    };
+
+    /* =====================================
+     * COMBINACIONES
+     * ===================================== */
+
     combos {
         compatible = "zmk,combos";
 
+        /* ESC + Q: modo normal */
         normal_combo {
             timeout-ms = <300>;
             key-positions = <0 1>;
             bindings = <&to 0>;
         };
 
+        /* ESC + W: modo juegos */
         games_combo {
             timeout-ms = <300>;
             key-positions = <0 2>;
             bindings = <&to 3>;
         };
 
+        /* Combinación para acceder a la capa Fn */
         fn_shift_combo {
             timeout-ms = <150>;
             key-positions = <34 35>;
@@ -28,21 +53,33 @@
             bindings = <&mo 2>;
         };
 
+        /* ESC + E: salida USB */
         usb_combo {
             timeout-ms = <300>;
             key-positions = <0 3>;
+            layers = <0>;
             bindings = <&out OUT_USB>;
         };
-        
+
+        /* ESC + R: perfil Bluetooth 0 y salida BLE */
         bluetooth_combo {
             timeout-ms = <300>;
             key-positions = <0 4>;
-            bindings = <&out OUT_BLE>;
+            layers = <0>;
+            bindings = <&bt_profile_0>;
         };
     };
 
+    /* =====================================
+     * CAPAS DEL TECLADO
+     * ===================================== */
+
     keymap {
         compatible = "zmk,keymap";
+
+        /* ---------------------------------
+         * CAPA 0: NORMAL
+         * --------------------------------- */
 
         default_layer {
             bindings = <
@@ -56,6 +93,10 @@
                 &kp SPACE &kp B &kp N &kp M &mo 1 &kp LSHFT
             >;
         };
+
+        /* ---------------------------------
+         * CAPA 1: FN
+         * --------------------------------- */
 
         fn_layer {
             bindings = <
@@ -79,6 +120,10 @@
             >;
         };
 
+        /* ---------------------------------
+         * CAPA 2: FN SHIFT
+         * --------------------------------- */
+
         fn_shift_layer {
             bindings = <
                 &kp ESC       &kp ES_N1       &kp ES_N2       &kp ES_N3
@@ -100,6 +145,10 @@
                 &kp F13       &kp LSHFT
             >;
         };
+
+        /* ---------------------------------
+         * CAPA 3: JUEGOS
+         * --------------------------------- */
 
         games_layer {
             bindings = <
@@ -124,3 +173,4 @@
         };
     };
 };
+
