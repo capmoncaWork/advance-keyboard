@@ -28,7 +28,6 @@
             bindings
                 = <&bt BT_SEL 0>
                 , <&bt BT_CLR>
-                , <&bt BT_SEL 0>
                 , <&out OUT_BLE>
                 ;
         };
