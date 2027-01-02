@@ -1,6 +1,5 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 #include "../../../dts/bindings/behaviors/advance36-led.dtsi"
-#include <dt-bindings/zmk/hid_indicators.h>
 
 / {
     chosen {
@@ -63,14 +62,6 @@
         };
     };
 
-    indicators {
-        compatible = "zmk,indicator-leds";
-
-        caps_lock_indicator: caps_lock {
-            indicator = <HID_INDICATOR_CAPS_LOCK>;
-            leds = <&led2>;
-        };
-    };
 };
 
 &uicr {
