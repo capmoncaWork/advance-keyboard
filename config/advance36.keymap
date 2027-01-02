@@ -17,7 +17,7 @@
             bindings = <&out OUT_USB>, <&advance36_led 2>;
         };
 
-        bt_profile_0_reconnect: bt_profile_0_reconnect {
+        bt_profile_0_connect: bt_profile_0_connect {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&bt BT_SEL 0>,
@@ -25,32 +25,13 @@
                        <&advance36_led 3>;
         };
 
-        bt_profile_0_pair: bt_profile_0_pair {
+        bt_reset_all: bt_reset_all {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0>,
-                       <&bt BT_CLR>,
+            bindings = <&bt BT_CLR_ALL>,
+                       <&bt BT_SEL 0>,
                        <&out OUT_BLE>,
                        <&advance36_led 3>;
-        };
-    };
-
-    /* =====================================
-     * COMPORTAMIENTO HOLD-TAP BLUETOOTH
-     * ===================================== */
-
-    behaviors {
-        bt_profile_0_manager: bt_profile_0_manager {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <800>;
-
-            /* Primera acción: mantener pulsado.
-             * Segunda acción: pulsación corta.
-             */
-            bindings = <&bt_profile_0_pair>,
-                       <&bt_profile_0_reconnect>;
         };
     };
 
@@ -91,8 +72,14 @@
             timeout-ms = <300>;
             key-positions = <0 4>;
             layers = <0>;
-            slow-release;
-            bindings = <&bt_profile_0_manager 0 0>;
+            bindings = <&bt_profile_0_connect>;
+        };
+
+        bluetooth_reset_combo {
+            timeout-ms = <300>;
+            key-positions = <0 5>;
+            layers = <0>;
+            bindings = <&bt_reset_all>;
         };
     };
 
