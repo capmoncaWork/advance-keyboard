@@ -1,6 +1,6 @@
 
 #include <zephyr/dt-bindings/gpio/gpio.h>
-#include "../../../dts/behaviors/advance36-led.dtsi"
+#include "../../../dts/bindings/behaviors/advance36-led.dtsi"
 
 / {
     chosen {
