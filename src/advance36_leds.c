@@ -12,7 +12,6 @@
 #include <zmk/behavior.h>
 #include <zmk/keymap.h>
 #include <zmk/event_manager.h>
-#include <zmk/events/hid_indicators_changed.h>
 
 /* Pines de los cuatro LEDs */
 #define LED1_NODE DT_NODELABEL(led1)
@@ -262,22 +261,6 @@ BEHAVIOR_DT_INST_DEFINE(
 /* --------------------------------------------------
  * LED2: CAPS LOCK
  * -------------------------------------------------- */
-
-static int advance36_capslock_listener(const zmk_event_t *eh)
-{
-    const struct zmk_hid_indicators_changed *ev =
-        as_zmk_hid_indicators_changed(eh);
-
-    if (ev != NULL) {
-        bool caps_lock = (ev->indicators & BIT(1)) != 0;
-
-        gpio_pin_set_dt(&led2, caps_lock ? 1 : 0);
-    }
-
-    return ZMK_EV_EVENT_BUBBLE;
-}
-
-ZMK_LISTENER(advance36_capslock, advance36_capslock_listener);
 
 ZMK_SUBSCRIPTION(
     advance36_capslock,
