@@ -1,4 +1,3 @@
-
 #define DT_DRV_COMPAT zmk_behavior_advance36_led
 
 #include <zephyr/kernel.h>
@@ -57,14 +56,10 @@ static int led3_step;
 static int led3_mode;
 
 static int led4_step;
-static int led4_blinks_remaining;
-
 static bool led4_is_on;
 static bool led4_startup_finished;
 static bool led4_battery_known;
 static bool led4_low_battery;
-
-static uint8_t led4_battery_percent;
 
 /* =========================================================
  * LED1: NORMAL Y JUEGOS
@@ -163,128 +158,69 @@ static void start_led3_pattern(int mode)
 }
 
 /* =========================================================
- * LED4: DESTELLO DE INICIO
+ * LED4: DESTELLO DE INICIO Y ALERTA DE BATERÍA CRÍTICA
+ *
+ * Al encender: dos destellos y luego queda apagado.
+ * Solo vuelve a parpadear si la batería baja de 10%.
  * ========================================================= */
 
-static const uint32_t led4_startup[] = {
-    150, 250, 150
-};
+static const uint32_t led4_startup[] = { 150, 250, 150 };
 
-static void start_led4_battery_pattern(uint8_t percent);
+static void update_led4_battery(uint8_t percent)
+{
+    led4_battery_known = true;
+    led4_low_battery = (percent < 10);
+
+    if (!led4_startup_finished) {
+        return;
+    }
+
+    k_timer_stop(&led4_timer);
+
+    if (led4_low_battery) {
+        led4_is_on = true;
+        gpio_pin_set_dt(&led4, 1);
+        k_timer_start(&led4_timer, K_MSEC(150), K_NO_WAIT);
+    } else {
+        led4_is_on = false;
+        gpio_pin_set_dt(&led4, 0);
+    }
+}
 
 static void led4_timer_handler(struct k_timer *timer)
 {
     ARG_UNUSED(timer);
 
-    /* Primero se completa el patrón de encendido */
     if (!led4_startup_finished) {
-
         if (led4_step >= 3) {
             gpio_pin_set_dt(&led4, 0);
             led4_startup_finished = true;
 
-            if (led4_battery_known) {
-                start_led4_battery_pattern(led4_battery_percent);
+            if (led4_battery_known && led4_low_battery) {
+                led4_is_on = true;
+                gpio_pin_set_dt(&led4, 1);
+                k_timer_start(&led4_timer, K_MSEC(150), K_NO_WAIT);
             }
-
             return;
         }
 
         bool turn_on = (led4_step % 2) == 0;
         gpio_pin_set_dt(&led4, turn_on);
-
         uint32_t delay = led4_startup[led4_step];
-
         led4_step++;
-
         k_timer_start(&led4_timer, K_MSEC(delay), K_NO_WAIT);
         return;
     }
 
-    /* Batería crítica: destellos lentos repetidos */
-    if (led4_low_battery) {
-
-        led4_is_on = !led4_is_on;
-        gpio_pin_set_dt(&led4, led4_is_on);
-
-        uint32_t delay = led4_is_on ? 150 : 850;
-
-        k_timer_start(&led4_timer, K_MSEC(delay), K_NO_WAIT);
-        return;
-    }
-
-    /* Apagar después de cada destello */
-    if (led4_is_on) {
-
-        gpio_pin_set_dt(&led4, 0);
+    if (!led4_low_battery) {
         led4_is_on = false;
-
-        led4_blinks_remaining--;
-
-        if (led4_blinks_remaining > 0) {
-            k_timer_start(&led4_timer, K_MSEC(250), K_NO_WAIT);
-        }
-
+        gpio_pin_set_dt(&led4, 0);
         return;
     }
 
-    /* Encender el siguiente destello */
-    if (led4_blinks_remaining > 0) {
-
-        gpio_pin_set_dt(&led4, 1);
-        led4_is_on = true;
-
-        k_timer_start(&led4_timer, K_MSEC(150), K_NO_WAIT);
-    }
-}
-
-/* =========================================================
- * LED4: PATRÓN SEGÚN PORCENTAJE DE BATERÍA
- * ========================================================= */
-
-static void start_led4_battery_pattern(uint8_t percent)
-{
-    k_timer_stop(&led4_timer);
-
-    if (percent > 100) {
-        percent = 100;
-    }
-
-    led4_battery_percent = percent;
-    led4_battery_known = true;
-
-    led4_is_on = false;
-    led4_low_battery = false;
-    led4_blinks_remaining = 0;
-
-    /* Menos de 10%: alerta continua */
-    if (percent < 10) {
-
-        led4_low_battery = true;
-        led4_is_on = true;
-
-        gpio_pin_set_dt(&led4, 1);
-
-        k_timer_start(&led4_timer, K_MSEC(150), K_NO_WAIT);
-        return;
-    }
-
-    /* Cantidad de destellos */
-    if (percent >= 75) {
-        led4_blinks_remaining = 1;
-    } else if (percent >= 50) {
-        led4_blinks_remaining = 2;
-    } else if (percent >= 25) {
-        led4_blinks_remaining = 3;
-    } else {
-        led4_blinks_remaining = 4;
-    }
-
-    /* Primer destello */
-    led4_is_on = true;
-    gpio_pin_set_dt(&led4, 1);
-
-    k_timer_start(&led4_timer, K_MSEC(150), K_NO_WAIT);
+    led4_is_on = !led4_is_on;
+    gpio_pin_set_dt(&led4, led4_is_on);
+    k_timer_start(&led4_timer, K_MSEC(led4_is_on ? 150 : 850), K_NO_WAIT);
 }
 
 /* =========================================================
@@ -313,12 +249,7 @@ static int advance36_leds_listener(const zmk_event_t *eh)
 
     if (battery_event != NULL) {
 
-        led4_battery_percent = battery_event->state_of_charge;
-        led4_battery_known = true;
-
-        if (led4_startup_finished) {
-            start_led4_battery_pattern(led4_battery_percent);
-        }
+        update_led4_battery(battery_event->state_of_charge);
 
         return 0;
     }
@@ -434,6 +365,8 @@ static int advance36_leds_init(void)
 
     led4_startup_finished = false;
     led4_battery_known = false;
+    led4_low_battery = false;
+    led4_is_on = false;
 
     /* Dos destellos al encender */
     led4_step = 1;
@@ -453,4 +386,3 @@ SYS_INIT(
     APPLICATION,
     CONFIG_APPLICATION_INIT_PRIORITY
 );
-
