@@ -1,4 +1,10 @@
 description: ADVANCE36 LED pattern behavior
+
 compatible: "zmk,behavior-advance36-led"
 
 include: one_param.yaml
+
+properties:
+  pattern:
+    type: int
+    required: false
