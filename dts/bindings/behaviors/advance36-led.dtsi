@@ -2,7 +2,7 @@
     behaviors {
         advance36_led: advance36_led {
             compatible = "zmk,behavior-advance36-led";
-            #binding-cells = <0>;
+            #binding-cells = <1>;
         };
     };
 };
