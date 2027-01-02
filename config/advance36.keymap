@@ -16,18 +16,31 @@
             bindings = <&out OUT_USB>, <&advance36_led 2>;
         };
 
-        /* Pulsación corta: seleccionar perfil 0 y usar BLE. */
         bt_profile_0_reconnect: bt_profile_0_reconnect {
             compatible = "zmk,behavior-macro";
-            #binding-cells = <1>;
-            bindings = <&bt BT_SEL 0>, <&out OUT_BLE>, <&advance36_led 3>;
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>,
+                       <&out OUT_BLE>,
+                       <&advance36_led 3>;
         };
 
-        /* Pulsación larga: borrar únicamente el vínculo del perfil 0. */
         bt_profile_0_pair: bt_profile_0_pair {
             compatible = "zmk,behavior-macro";
-            #binding-cells = <1>;
-            bindings = <&bt BT_SEL 0>, <&bt BT_CLR>, <&out OUT_BLE>, <&advance36_led 3>;
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>,
+                       <&bt BT_CLR>,
+                       <&out OUT_BLE>,
+                       <&advance36_led 3>;
+        };
+    };
+
+    behaviors {
+        bt_profile_0_manager: bt_profile_0_manager {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <800>;
+            bindings = <&bt_profile_0_pair>, <&bt_profile_0_reconnect>;
         };
     };
 
