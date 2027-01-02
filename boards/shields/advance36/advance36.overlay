@@ -5,6 +5,14 @@
 / {
     chosen {
         zmk,kscan = &kscan0;
+        zmk,battery = &vbatt;
+    };
+
+     vbatt: vbatt {
+        compatible = "zmk,battery-voltage-divider";
+        io-channels = <&adc 0>;
+        output-ohms = <10000>;
+        full-ohms = <20000>;
     };
 
     kscan0: kscan0 {
