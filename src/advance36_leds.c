@@ -11,7 +11,6 @@
 #include <drivers/behavior.h>
 #include <zmk/behavior.h>
 #include <zmk/keymap.h>
-#include <zmk/event_manager.h>
 
 /* Pines de los cuatro LEDs */
 #define LED1_NODE DT_NODELABEL(led1)
@@ -66,10 +65,7 @@ static const uint32_t led4_startup[] = {
     150, 250, 150
 };
 
-/* --------------------------------------------------
- * LED1: MODOS NORMAL Y JUEGOS
- * -------------------------------------------------- */
-
+/* LED1: MODOS NORMAL Y JUEGOS */
 static void led1_timer_handler(struct k_timer *timer)
 {
     ARG_UNUSED(timer);
@@ -108,10 +104,7 @@ static void start_led1_pattern(int mode)
     led1_step = 1;
 }
 
-/* --------------------------------------------------
- * LED3: USB Y BLUETOOTH
- * -------------------------------------------------- */
-
+/* LED3: USB Y BLUETOOTH */
 static void led3_timer_handler(struct k_timer *timer)
 {
     ARG_UNUSED(timer);
@@ -150,10 +143,7 @@ static void start_led3_pattern(int mode)
     led3_step = 1;
 }
 
-/* --------------------------------------------------
- * LED4: AVISO DE ENCENDIDO
- * -------------------------------------------------- */
-
+/* LED4: AVISO DE ENCENDIDO */
 static void led4_timer_handler(struct k_timer *timer)
 {
     ARG_UNUSED(timer);
@@ -189,15 +179,13 @@ static void start_led4_pattern(void)
     led4_step = 1;
 }
 
-/* --------------------------------------------------
- * COMPORTAMIENTO PERSONALIZADO
+/* COMPORTAMIENTO PERSONALIZADO
  *
  * 0 = Modo normal
  * 1 = Modo juegos
  * 2 = USB
  * 3 = Bluetooth
- * -------------------------------------------------- */
-
+ */
 static int on_led_binding_pressed(
     struct zmk_behavior_binding *binding,
     struct zmk_behavior_binding_event event)
@@ -258,19 +246,7 @@ BEHAVIOR_DT_INST_DEFINE(
     &advance36_led_driver_api
 );
 
-/* --------------------------------------------------
- * LED2: CAPS LOCK
- * -------------------------------------------------- */
-
-ZMK_SUBSCRIPTION(
-    advance36_capslock,
-    zmk_hid_indicators_changed
-);
-
-/* --------------------------------------------------
- * INICIALIZACIÓN
- * -------------------------------------------------- */
-
+/* INICIALIZACIÓN */
 static int advance36_leds_init(void)
 {
     if (!gpio_is_ready_dt(&led1) ||
@@ -308,3 +284,4 @@ SYS_INIT(
     APPLICATION,
     CONFIG_APPLICATION_INIT_PRIORITY
 );
+
