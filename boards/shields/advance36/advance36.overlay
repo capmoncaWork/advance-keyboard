@@ -1,6 +1,6 @@
-
 #include <zephyr/dt-bindings/gpio/gpio.h>
 #include "../../../dts/bindings/behaviors/advance36-led.dtsi"
+#include <dt-bindings/zmk/hid_indicators.h>
 
 / {
     chosen {
@@ -8,7 +8,7 @@
         zmk,battery = &vbatt;
     };
 
-     vbatt: vbatt {
+    vbatt: vbatt {
         compatible = "zmk,battery-voltage-divider";
         io-channels = <&adc 0>;
         output-ohms = <10000>;
@@ -17,9 +17,7 @@
 
     kscan0: kscan0 {
         compatible = "zmk,kscan-gpio-matrix";
-
         diode-direction = "row2col";
-
         debounce-press-ms = <5>;
         debounce-release-ms = <5>;
 
@@ -65,9 +63,16 @@
         };
     };
 
+    indicators {
+        compatible = "zmk,indicator-leds";
+
+        caps_lock_indicator: caps_lock {
+            indicator = <HID_INDICATOR_CAPS_LOCK>;
+            leds = <&led2>;
+        };
+    };
 };
 
-/* Habilitar P0.09 y P0.10 como GPIO */
 &uicr {
     nfct-pins-as-gpios;
 };
