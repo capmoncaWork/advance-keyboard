@@ -1,1 +1,4 @@
-
+menuconfig ADVANCE36_LEDS
+    bool "ADVANCE36 LED Controller"
+    default y
+    depends on GPIO
