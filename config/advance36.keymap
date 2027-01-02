@@ -27,8 +27,9 @@
             #binding-cells = <0>;
             bindings
                 = <&bt BT_SEL 0>
+                , <&bt BT_CLR>
+                , <&bt BT_SEL 0>
                 , <&out OUT_BLE>
-                , <&advance36_led 3>
                 ;
         };
     };
