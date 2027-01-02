@@ -45,8 +45,12 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <800>;
-            bindings = <&bt_profile_0_reconnect>,
-                       <&bt_profile_0_pair>;
+
+            /* Primera acción: mantener pulsado.
+             * Segunda acción: pulsación corta.
+             */
+            bindings = <&bt_profile_0_pair>,
+                       <&bt_profile_0_reconnect>;
         };
     };
 
@@ -87,6 +91,7 @@
             timeout-ms = <300>;
             key-positions = <0 4>;
             layers = <0>;
+            slow-release;
             bindings = <&bt_profile_0_manager 0 0>;
         };
     };
