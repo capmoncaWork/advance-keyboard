@@ -1,4 +1,3 @@
-
 #define DT_DRV_COMPAT zmk_behavior_advance36_led
 
 #include <zephyr/kernel.h>
@@ -11,20 +10,35 @@
 #include <zmk/behavior.h>
 #include <zmk/keymap.h>
 
+/* LEDs del ADVANCE36 */
 #define LED1_NODE DT_NODELABEL(led1)
+#define LED2_NODE DT_NODELABEL(led2)
+#define LED3_NODE DT_NODELABEL(led3)
+#define LED4_NODE DT_NODELABEL(led4)
 
 static const struct gpio_dt_spec led1 =
     GPIO_DT_SPEC_GET(LED1_NODE, gpios);
 
+static const struct gpio_dt_spec led2 =
+    GPIO_DT_SPEC_GET(LED2_NODE, gpios);
+
+static const struct gpio_dt_spec led3 =
+    GPIO_DT_SPEC_GET(LED3_NODE, gpios);
+
+static const struct gpio_dt_spec led4 =
+    GPIO_DT_SPEC_GET(LED4_NODE, gpios);
+
+/* Temporizador del LED1 */
 static struct k_timer led_timer;
 static int pattern_step;
 static int pattern_mode;
 
-/* Duraciones en milisegundos: dos pares de destellos. */
+/* Dos pares de destellos lentos */
 static const uint32_t slow_pattern[] = {
     250, 250, 250, 650, 250, 250, 250
 };
 
+/* Dos pares de destellos rápidos */
 static const uint32_t fast_pattern[] = {
     90, 120, 90, 300, 90, 120, 90
 };
@@ -38,7 +52,6 @@ static void led_timer_handler(struct k_timer *timer)
         return;
     }
 
-    /* Alterna encendido y apagado. */
     gpio_pin_set_dt(&led1, (pattern_step % 2) == 0);
 
     uint32_t delay;
@@ -72,6 +85,7 @@ static void start_led_pattern(int mode)
     pattern_step = 1;
 }
 
+/* Comportamiento de selección de modo */
 static int on_led_binding_pressed(
     struct zmk_behavior_binding *binding,
     struct zmk_behavior_binding_event event)
@@ -84,7 +98,7 @@ static int on_led_binding_pressed(
         return ZMK_BEHAVIOR_OPAQUE;
     }
 
-    /* Modo normal = capa 0; modo juegos = capa 3. */
+    /* Normal = capa 0; Juegos = capa 3 */
     zmk_keymap_layer_to(mode == 0 ? 0 : 3);
 
     start_led_pattern(mode);
@@ -118,17 +132,29 @@ BEHAVIOR_DT_INST_DEFINE(
     &advance36_led_driver_api
 );
 
+/* Inicialización de los cuatro LEDs */
 static int advance36_leds_init(void)
 {
-    if (!gpio_is_ready_dt(&led1)) {
+    if (!gpio_is_ready_dt(&led1) ||
+        !gpio_is_ready_dt(&led2) ||
+        !gpio_is_ready_dt(&led3) ||
+        !gpio_is_ready_dt(&led4)) {
         return -ENODEV;
     }
 
-    int ret = gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
+    int ret;
 
-    if (ret < 0) {
-        return ret;
-    }
+    ret = gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) return ret;
+
+    ret = gpio_pin_configure_dt(&led2, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) return ret;
+
+    ret = gpio_pin_configure_dt(&led3, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) return ret;
+
+    ret = gpio_pin_configure_dt(&led4, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) return ret;
 
     k_timer_init(&led_timer, led_timer_handler, NULL);
 
