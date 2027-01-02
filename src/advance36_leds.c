@@ -14,7 +14,7 @@
 
 /* Pines de los cuatro LEDs */
 #define LED1_NODE DT_NODELABEL(led1)
-#define LED2_NODE DT_NODELABEL(led2)
+//#define LED2_NODE DT_NODELABEL(led2)
 #define LED3_NODE DT_NODELABEL(led3)
 #define LED4_NODE DT_NODELABEL(led4)
 
@@ -250,7 +250,6 @@ BEHAVIOR_DT_INST_DEFINE(
 static int advance36_leds_init(void)
 {
     if (!gpio_is_ready_dt(&led1) ||
-        !gpio_is_ready_dt(&led2) ||
         !gpio_is_ready_dt(&led3) ||
         !gpio_is_ready_dt(&led4)) {
         return -ENODEV;
@@ -261,8 +260,8 @@ static int advance36_leds_init(void)
     ret = gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
     if (ret < 0) return ret;
 
-    ret = gpio_pin_configure_dt(&led2, GPIO_OUTPUT_INACTIVE);
-    if (ret < 0) return ret;
+    //ret = gpio_pin_configure_dt(&led2, GPIO_OUTPUT_INACTIVE);
+    //if (ret < 0) return ret;
 
     ret = gpio_pin_configure_dt(&led3, GPIO_OUTPUT_INACTIVE);
     if (ret < 0) return ret;
